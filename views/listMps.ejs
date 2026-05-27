@@ -1,0 +1,28 @@
+<html>
+    <head>
+        <% - include('partials/header1.ejs') %>
+    </head>
+    <body>
+        <% - include('partials/navbar1.ejs') %>
+        <div class="container">
+            <h2>Newzealand Members of Parliment</h2>
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Party</th>
+                </tr>
+
+                <% if (MpsData.length !=0) {var i=1; MpsData.forEach(function(data){
+                    %>
+                    <tr>
+                        <td><%=data.ID %></td>
+                        <td><%=data.name %></td>
+                        <td><%=data.party %></td>
+                    </tr>
+                    <% i++; 
+                }) %> <%}%>
+            </table>
+        </div>
+    </body>
+</html>
